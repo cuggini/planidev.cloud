@@ -12,13 +12,63 @@ html,body{margin:0;min-height:100%;background:#090911}
 body{min-height:100vh;min-height:100svh;font-family:system-ui,sans-serif}
 .scene{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 46%,#171125 0%,#0d0c17 42%,#090911 75%)}
 .stars{position:absolute;inset:0;width:100%;height:100%;opacity:.48;pointer-events:none}
-.hero-logo{position:absolute;display:block;left:50%;top:46%;width:min(96vw,1120px,180svh);transform:translate(-50%,-50%);animation:emerge 1.65s ease-out both}
+.launcher{position:absolute;z-index:1;left:50%;top:46%;width:min(96vw,1120px,180svh);transform:translate(-50%,-50%);transition:width .34s cubic-bezier(.2,.8,.25,1),top .34s ease}
+.hero-logo{display:block;width:100%;margin-inline:auto;touch-action:manipulation;user-select:none;animation:emerge 1.65s ease-out both}
+.scene[data-projects-open] .launcher{top:48%;width:min(94vw,850px)}
+.scene[data-projects-open] .hero-logo{width:min(78vw,520px,66svh)}
+.project-menu[hidden]{display:none}
+.project-menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.3vw,12px);margin-top:clamp(8px,2.1svh,19px);animation:menu-in .34s ease-out both}
+.project{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:77px;padding:8px 4px;color:#f1edf9;background:rgba(6,5,11,.83);border:1px solid #2e263c;border-radius:12px;text-align:center;text-decoration:none;font-size:clamp(10px,1.6vw,12px);font-weight:550;line-height:1.2;overflow-wrap:anywhere;-webkit-tap-highlight-color:rgba(170,121,255,.2)}
+.project svg{flex:none;width:24px;height:24px;color:#d9bdff}
+.project:hover,.project:focus-visible{background:#171021;border-color:#9567ca}
+.project:focus-visible{outline:2px solid #d6afff;outline-offset:2px}
+@keyframes menu-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:590px) and (orientation:portrait){
+  .project-menu{width:min(100%,390px);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project{gap:4px;min-height:clamp(48px,12svh,65px);font-size:clamp(10px,3vw,12px)}
+  .project svg{width:21px;height:21px}
+  .project:last-child{grid-column:1/-1;width:calc((100% - clamp(6px,1.3vw,12px))/2);justify-self:center}
+}
+@media(max-height:360px) {
+  .scene[data-projects-open] .launcher{top:50%}
+  .scene[data-projects-open] .hero-logo{width:min(70vw,54svh,440px)}
+  .project{min-height:44px;padding-block:4px;gap:3px}
+  .project svg{width:19px;height:19px}
+  .scene[data-projects-open]+footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .launcher{transition:none}
+  .project-menu{animation:none}
+}
 .wordmark{display:block;width:100%;height:auto;mix-blend-mode:screen;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 91%,transparent);mask-composite:intersect}
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 100% 44%,rgba(160,105,255,.18),rgba(133,82,234,.05) 40%,transparent 68%);mix-blend-mode:screen;animation:light-from-right 2.2s ease-out both}
 footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:3px;color:#8b8996;z-index:2}
 @keyframes emerge{from{opacity:0}to{opacity:1}}
 @keyframes light-from-right{from{opacity:0;transform:translateX(12%)}45%{opacity:1}to{opacity:.82;transform:none}}
 @media(prefers-reduced-motion:reduce){.hero-logo,.scene::after{animation:none}}
+.lens-toggle{width:100%;font-family:inherit;cursor:pointer}
+.lens-chevron{display:inline-block;margin-left:2px;color:#d9bdff;line-height:1}
+.lens-toggle[aria-expanded="true"]{border-color:#9567ca;background:#171021}
+.lens-toggle[aria-expanded="true"] .lens-chevron{transform:rotate(180deg)}
+.lens-panel[hidden]{display:none}
+.lens-panel{grid-column:1/-1;display:grid;grid-template-columns:2fr 1.2fr 1.2fr;gap:6px;padding:8px;color:#e9e3f1;background:#0a080f;border:1px solid #3b2b4d;border-radius:12px}
+.lens-tier{display:block;color:#d9bdff;font-size:10px;font-weight:650;letter-spacing:.07em;margin:0 0 3px 4px}
+.lens-links{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:4px}
+.lens-links a{display:grid;place-items:center;min-height:44px;padding:3px 4px;color:#f1edf9;background:#120d19;border:1px solid #251c33;border-radius:7px;overflow-wrap:anywhere;text-align:center;text-decoration:none;font-size:clamp(10px,2.7vw,12px);line-height:1.15}
+.lens-links a:hover,.lens-links a:focus-visible{outline:2px solid #d6afff;outline-offset:-2px}
+@media(max-width:590px) and (orientation:portrait){
+  .project-menu>.project:nth-child(5){grid-column:1/-1;width:calc((100% - clamp(6px,1.3vw,12px))/2);justify-self:center}
+  .lens-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lens-prod{grid-column:1/-1}
+}
+@media(max-height:460px){
+  .lens-panel{padding:5px;gap:4px}
+  .project-menu{margin-top:7px}
+}
+@media(max-width:590px) and (orientation:portrait) and (max-height:420px){
+  .project-menu{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .project-menu>.project:nth-child(5){grid-column:auto;width:100%}
+}
 </style>
 </head>
 <body>
@@ -26,11 +76,89 @@ footer{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:0;right:
 <svg class="stars" viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="star"><stop stop-color="#b9c9d6"/><stop offset="1" stop-color="#b9c9d6" stop-opacity="0"/></radialGradient></defs>
 <g fill="#a4b0bf"><circle cx="115" cy="92" r=".8" opacity=".55"/><circle cx="264" cy="162" r=".6" opacity=".4"/><circle cx="405" cy="56" r=".9" opacity=".5"/><circle cx="688" cy="95" r=".7" opacity=".6"/><circle cx="842" cy="180" r="1" opacity=".7"/><circle cx="925" cy="77" r=".5"/><circle cx="76" cy="383" r=".6" opacity=".4"/><circle cx="186" cy="514" r=".9" opacity=".45"/><circle cx="766" cy="477" r=".7" opacity=".4"/><circle cx="895" cy="370" r=".8" opacity=".5"/><circle cx="608" cy="553" r=".6" opacity=".3"/></g><g fill="url(#star)"><circle cx="115" cy="92" r="5"/><circle cx="842" cy="180" r="6"/><circle cx="688" cy="95" r="4"/></g></svg>
+<div class="launcher">
 <picture class="hero-logo">
-  <img class="wordmark" src="assets/planidev-logo.webp" srcset="assets/planidev-logo-760.webp 760w, assets/planidev-logo.webp 1448w" sizes="(max-width: 1166px) 96vw, 1120px" width="1448" height="528" alt="planidev" fetchpriority="high">
+  <img class="wordmark" src="assets/planidev-logo.webp" srcset="assets/planidev-logo-760.webp 760w, assets/planidev-logo.webp 1448w" sizes="(max-width: 1166px) 96vw, 1120px" width="1448" height="528" alt="planidev" draggable="false" fetchpriority="high">
 </picture>
+<nav class="project-menu" id="project-menu" aria-label="Progetti PlaniDev" hidden>
+  <a class="project" href="https://radix.planidev.cloud/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V9m0 4H5V9m7 4h7V9"/><circle cx="12" cy="5.5" r="2"/><circle cx="5" cy="6.5" r="2"/><circle cx="19" cy="6.5" r="2"/><path d="M8 20h8"/></svg><span>radix.planidev.cloud</span></a>
+  <a class="project" href="https://planivox.cloud/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></svg><span>planivox.cloud</span></a>
+  <button class="project lens-toggle" id="lens-toggle" type="button" aria-expanded="false" aria-controls="lens-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.8 4.8M7.5 12V9.5m3 2.5V8m3 4v-1.6"/></svg><span>PlaniLens <span class="lens-chevron" aria-hidden="true">⌄</span></span></button>
+  <a class="project" href="https://planicake.grazianopasticceria.it/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20v-6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6M6 15c2.4 0 2.4 1.8 4.2 1.8 1.7 0 1.7-1.8 3.4-1.8s1.7 1.8 4.4 1.8M12 12V9m0-2a1.2 1.2 0 0 0 1.2-1.2c0-1-.8-2.1-1.2-2.8-.5.7-1.2 1.8-1.2 2.8A1.2 1.2 0 0 0 12 7Z"/></svg><span>PlaniCake</span></a>
+  <a class="project" href="https://cuggini.github.io/lvt-volley/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12c.5-3 2.2-5.7 4.8-7.5M12 12c3 .5 5.7 2.2 7.5 4.8M12 12c-2.4 2-5.4 2.7-8.5 2.3M12 12C9.5 10 8.2 7.1 8 4M12 12c1.6 2.3 1.8 5.5.8 8.9"/></svg><span>PlaniVolley</span></a>
+<section id="lens-panel" class="lens-panel" aria-label="Ambienti PlaniLens" hidden>
+  <div class="lens-env lens-prod"><span class="lens-tier">Prod</span><div class="lens-links"><a href="https://planilens.it/">planilens.it</a><a href="https://planilens.com/">planilens.com</a></div></div>
+  <div class="lens-env"><span class="lens-tier">Staging</span><div class="lens-links"><a href="https://staging.planilens.com/">staging.planilens.com</a></div></div>
+  <div class="lens-env"><span class="lens-tier">Dev</span><div class="lens-links"><a href="https://dev.planilens.com/">dev.planilens.com</a></div></div>
+</section>
+</nav>
+</div>
 </main>
 <footer>@ 2026</footer>
+<script>
+(() => {
+  const scene = document.querySelector('.scene');
+  const logo = document.querySelector('.hero-logo');
+  const image = logo.querySelector('img');
+  const menu = document.getElementById('project-menu');
+  const lensToggle = document.getElementById('lens-toggle');
+  const lensPanel = document.getElementById('lens-panel');
+  let armedUntil = 0;
+
+  function setLens(open) {
+    lensToggle.setAttribute('aria-expanded', String(open));
+    lensPanel.hidden = !open;
+  }
+  lensToggle.addEventListener('click', () => setLens(lensPanel.hidden));
+
+  function setOpen(open, focus = false) {
+    armedUntil = 0;
+    scene.toggleAttribute('data-projects-open', open);
+    menu.hidden = !open;
+    if (!open) setLens(false);
+    if (open && focus) menu.querySelector('a').focus({preventScroll:true});
+  }
+
+  function enter(letter, fromKeyboard = false) {
+    const now = performance.now();
+    if (letter === 'p') {
+      armedUntil = now + 8000;
+      return;
+    }
+    const unlock = letter === 'v' && armedUntil > now;
+    armedUntil = 0;
+    if (unlock) setOpen(menu.hidden, fromKeyboard);
+  }
+
+  logo.addEventListener('click', event => {
+    const box = image.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    // Hit areas in source-image coordinates (1448 × 528), scaled with the image.
+    const x = (event.clientX - box.left) * 1448 / box.width;
+    const y = (event.clientY - box.top) * 528 / box.height;
+    const p = x >= 500 && x <= 636 && y >= 210 && y <= 375;
+    const v = x >= 1187 && x <= 1328 && y >= 206 && y <= 338;
+    enter(p ? 'p' : v ? 'v' : '');
+  });
+
+  document.addEventListener('click', event => {
+    if (!logo.contains(event.target)) armedUntil = 0;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (event.key === 'Escape') {
+      if (!lensPanel.hidden) {
+        setLens(false);
+        lensToggle.focus({preventScroll:true});
+      } else setOpen(false);
+      return;
+    }
+    enter(event.key.toLowerCase(), true);
+  });
+})();
+</script>
 </body>
 </html>
+
 
